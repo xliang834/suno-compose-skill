@@ -88,10 +88,13 @@ description: 在 Suno（suno.com）上做 AI 音乐创作与浏览器自动化�
 - 每条 UI 结论都带界面版本与日期；选择器随 Suno 更新会失效，执行前用 DOM 实时校验。
 - 与旧结论冲突时保留两种观察，登记到矩阵的 Diff notes，不要静默覆盖。
 - 用非 ego-browser 的浏览器工具时，按 `references/tool-adapters.md` 做映射。
+- 若你的 agent 自带 Suno 插件，按 `references/via-plugin.md` 记录插件通道；插件自述先记
+  `documented-by-plugin`，实跑一次升 `observed`，复验后才可写进正文当结论。
 
 ## 参考文件
 - `references/prompting.md`：元标签字典、Style 六要素、Exclude Styles、上传音频的坑（ASR 错字 / 标签误判 / 版本核对）。
 - `references/modes.md`：Cover / Remix / Extend / Get Full Song / Replace Section 的完整语义与时长换算。
 - `references/upload-and-login.md`：OAuth 风控、Lexical 歌词注入 JSON、Duration 键盘派发代码、布局与稳定性细节。
 - `references/tool-adapters.md`：ego-browser 操作 → Playwright / CDP 映射，换工具时先读它。
+- `references/via-plugin.md`：内置插件通道的记录格式、证据升级路径与实测记录表。
 - 能力台账与任务单：`docs/capability-matrix.md`、`docs/tasks.zh.md`。

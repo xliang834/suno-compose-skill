@@ -82,3 +82,14 @@ Shared constraints:
 - **Output:** `optional/api-surface.md` (new) + the "API" matrix row.
 - **Done when:** a reader can decide "API or UI" for each capability.
 - **Not:** tokens, credential-bearing base URLs, account ids.
+
+## T9 Plugin-channel smoke run (via-plugin)
+
+- **Goal:** run one minimal path through your built-in plugin (e.g. "list the last 3 tracks" plus one
+  **authorized** text-to-song), prove the plugin channel works, and record tools/parameters/credits/
+  differences in `references/via-plugin.md`.
+- **Evidence:** the call record (sanitized), a date, and a UI comparison.
+- **Output:** a measured section in `references/via-plugin.md` + the matrix row's channel/evidence.
+- **Done when:** a reader can tell "plugin vs browser" for that capability, credits included.
+- **Not:** copying the plugin implementation into `optional/`, committing secrets, or any
+  unauthorized generation.

@@ -73,12 +73,15 @@ gh pr create --fill   # 或用网页开 PR
 - **不要让它替你写代码**：这个仓库是知识库，唯一代码是插件外壳；执行层的东西放 `optional/`
   并先读 `docs/execution-layer.zh.md`。
 - **测不了就标 unknown**：带着证据的 unknown 比编出来的结论有用。
+- **插件自述先分级**：插件文档/自述里写的先记 `documented-by-plugin`，只进矩阵和
+  `references/via-plugin.md`；授权实跑一次升 `observed`；复验过才能升 `verified` 并写进 `SKILL.md`。
 
 ## 4. 提交前自检清单
 
 - [ ] `npm run check` 全绿
 - [ ] 只改了一个内容源 + 矩阵对应行（+ CHANGELOG Unreleased）
 - [ ] 每条新结论都有证据（日期/版本/现象）
+- [ ] 新结论标了证据等级（`documented-by-plugin` / `observed` / `verified`），只有 `verified` 进了正文
 - [ ] 没有个人路径、账号、token
 - [ ] 没花额度、没下载
 - [ ] PR 标题以任务号开头（`T4: ...`）
