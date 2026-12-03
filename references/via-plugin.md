@@ -43,6 +43,16 @@
 
 升级一次就更新矩阵对应行的「证据等级」，并在下面补一段实测记录。
 
+## Persona 与 Voice（T2，通道：plugin）
+
+- 证据 `documented-by-plugin`。2026-12-03 查阅 Suno 插件 `0.1.0` 的 `voices_list` 和 `voices_start` schema。
+- `voices_list(collection, query, cursor, limit)` 分页列出 `own` 或 `loved`。曲目生成、Speech、Cover、Extend 的 schema 接收返回条目的 `voice_id`。API key 调用列表返回 403。
+- `voices_start()` 返回 Suno 的用户自验入口。验证完成后由列表发现已就绪的 Voice。API key 调用返回 409。创建资格、额度、失败后的重试行为为 `unknown`。验证由用户在 Suno 完成。
+- 浏览器对照（2026-12-03 读取，应用构建版本 `unknown`）。[Persona 帮助页](https://help.suno.com/en/articles/3484161) 记录从曲目的 More Actions → Create → Make Persona 建立，默认公开，可切为私密。Custom 选择 Persona 会填充风格，Persona 可跨歌复用。[Voices FAQ](https://help.suno.com/en/articles/11362433) 记录 Create 表单的 Style Personas 后来移入 Voices。
+- [Voices 产品页](https://suno.com/voices) 说明自定义 Voice 需本人验证且归本人使用，Pro／Premier 支持，Free 有限开放。[定价页](https://suno.com/pricing) 将 Free 的 Voices 标为未包含。Free 实际资格和 Persona 的 Free 可用性为 `unknown`。定价页把 Persona 列为 Pro 功能，2024 年的[发布说明](https://suno.com/release-notes/introducing-personas) 只描述早期开放。
+- 对他人 Cover／Extend 中的新唱段，[Voices FAQ](https://help.suno.com/en/articles/11362433) 与[产品页](https://suno.com/voices) 对能否保留原 Voice 的描述不同。Persona 在 Cover／Extend 的复用和生成行为为 `unknown`。
+- 只读入口观察 `observed`（2026-12-03，匿名 Suno 网页，构建版本 `unknown`）。访问 `/create` 和 `/me/personas` 均跳到登录页。登录后的菜单与试用为 `unknown`。
+
 ## 实测记录（等 T9 填写）
 
 > 还没有任何实测记录。**不要凭印象填写。**

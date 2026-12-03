@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- T2：记录 Persona 与 Voice 的入口和插件参数，并登记免费档与 remix 说明差异。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。
