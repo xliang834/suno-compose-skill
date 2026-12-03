@@ -43,6 +43,16 @@
 
 升级一次就更新矩阵对应行的「证据等级」，并在下面补一段实测记录。
 
+## Stems 分轨（T3，通道：plugin）
+
+- 证据 `documented-by-plugin`。2026-12-03 查阅 Suno 插件 `0.1.0` 的 `audio_stems_create` 和 `audio_stems_retrieve` schema。
+- `audio_stems_create(id, mode, idempotency_key?)` 异步启动。`two` 每套为人声与伴奏，`twelve` 每套为 12 个部件。两种模式各出两套，共 4／24 条音轨。
+- `audio_stems_retrieve(id, group_id)` 查询，`pending` 后可能为 `complete`、`partial` 或 `error`。`partial` 表示部分音轨完成，每条音轨的 `audio_id` 指向曲库中的独立 clip。
+- `two` 每套 5 credits，`twelve` 每套 25 credits，两套均完成人声轨时共 10／50 credits。以各套人声轨完成时计费，人声轨失败的套数不扣。启动前取得明确授权。
+- 仅接受本人曲库内已完成且至多 16 分钟的歌曲，已有 stem 无法再次分离。需 `generate.stems`，API key 返回 403 `user_principal_required`。重复请求应保留 `idempotency_key`，相同键值换源或模式返回 409。
+- 浏览器对照（2026-12-03 读官网，应用构建版本 `unknown`）。[帮助页](https://help.suno.com/en/articles/13925185) 记录 Workspace／Library → More Actions → Get Stems，Studio 时间线菜单 → Split Stems。[定价页](https://suno.com/pricing) 记 Free 不含分轨，Pro 有 Auto 与 Split from Mix，Premier／Platinum 再加 Advanced Split。
+- [分轨产品页](https://suno.com/stem-separation) 写 Auto 最多 12 轨，50 credits。Split from Mix 可选单一声部，另得其余混音，两轨 20 credits。它与插件固定人声／伴奏的 `two` 在选择方式和计价单位上有差异。Free 登录后的菜单、拦截提示和扣点均为 `unknown`。
+
 ## 实测记录（等 T9 填写）
 
 > 还没有任何实测记录。**不要凭印象填写。**

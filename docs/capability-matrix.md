@@ -51,7 +51,7 @@
 | Get Full Song（整链合并） | covered | browser | verified | `references/modes.md` | unknown | unknown | 合并按钮在 hover 区 | maintainers | stable |
 | Replace Section（局部重写） | covered | browser | verified | `references/modes.md` | unknown | unknown | 只能按自动分段选，需 Pro | maintainers | stable |
 | Persona / Voice | missing | unknown | none | — | unknown | unknown | 待 T2；可能与账号绑定，注意不要记录个人 Voice | — | open |
-| Stems 分轨 | missing | unknown | none | — | unknown | unknown | 待 T3；需付费 | — | open |
+| Stems 分轨 | partial | plugin | documented-by-plugin | `references/via-plugin.md`：T3（2026-12-03，Suno 插件 0.1.0） | API/MCP | 有 `two`、`twelve` 两种异步分离 | 官网说明 Pro 的 Auto／Split from Mix，Free 实际入口与拦截 `unknown` | Codex | open |
 | Lyrics AI / 歌词工具 | missing | browser | none | — | unknown | unknown | 待 T4 | — | open |
 | Playlist 与分享 | missing | browser | none | — | unknown | unknown | 待 T6 | — | open |
 | Speech / Visuals 模式 | partial | browser | observed | `SKILL.md:13-14` | unknown | unknown | 只看到入口，未验证行为 | — | open |
@@ -66,7 +66,7 @@
 
 | 日期 | 能力域 | 观察 A | 观察 B | 裁决 |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| 2026-12-03 | Stems 两轨分离 | [Suno 分轨产品页](https://suno.com/stem-separation) 的 Split from Mix 可选单一声部，含互补混音两轨共 20 credits（网页构建版本 `unknown`） | Suno 插件 0.1.0 schema 的 `two` 固定人声／伴奏，每套 5 credits，共两套 | 保留通道差异，相同源的实际计费 `unknown` |
 
 ## 更新记录
 

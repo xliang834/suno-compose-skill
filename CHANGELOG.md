@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- T3：记录 Stems 分轨的网页入口、套餐门槛及插件输出和计费差异。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。
