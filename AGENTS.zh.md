@@ -73,7 +73,7 @@ Suno（suno.com）。任何编辑本仓库的 agent（Codex、DSH、Claude…）
 | `references/upload-and-login.md` | OAuth、Lexical 注入、Duration、布局坑 |
 | `references/tool-adapters.md` | ego-browser 操作 → Playwright / CDP 对照 |
 | `docs/capability-matrix.md` | 能力台账，「我们覆盖了什么」的唯一出处 |
-| `docs/tasks.*.md` | 可认领任务 T1–T8 |
+| `docs/tasks.*.md` | 可认领任务 T1–T9 |
 | `docs/onboarding.*.md` | 组员上手步骤与可复制提示词 |
 | `docs/execution-layer.*.md` | `optional/` 可执行扩展的规则 |
 | `index.js` | 把 `SKILL.md` 注册为运行时技能 |

@@ -81,7 +81,7 @@ Your output is prose, tables and evidence — not speculative Suno features.
 | `references/upload-and-login.md` | OAuth, Lexical injection, Duration, layout traps |
 | `references/tool-adapters.md` | map DSH ego-browser ops to Playwright / CDP |
 | `docs/capability-matrix.md` | capability ledger — the only source of "what we cover" |
-| `docs/tasks.*.md` | claimable work items T1–T8 |
+| `docs/tasks.*.md` | claimable work items T1–T9 |
 | `docs/onboarding.*.md` | how a teammate starts, with copy-paste prompts |
 | `docs/execution-layer.*.md` | rules for `optional/` executable extras |
 | `index.js` | registers `SKILL.md` as a runtime skill |
