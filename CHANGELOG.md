@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- T7：复核官方定价及额度，记录 Platinum，并在矩阵保留 Free 下载与 Studio 套餐的历史差异。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。

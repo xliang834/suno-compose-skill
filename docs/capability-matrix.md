@@ -56,7 +56,7 @@
 | Playlist 与分享 | missing | browser | none | — | unknown | unknown | 待 T6 | — | open |
 | Speech / Visuals 模式 | partial | browser | observed | `SKILL.md:13-14` | unknown | unknown | 只看到入口，未验证行为 | — | open |
 | 批量与队列（批量生成/排程） | missing | unknown | none | — | unknown | unknown | 改名已覆盖，批量生成未验证 | — | open |
-| 额度与定价 | partial | browser | observed | `SKILL.md:15` | unknown | unknown | 2026-11 快照，会变；待 T7 复核 | — | open |
+| 额度与定价 | partial | browser | verified | 2026-12-03 / Suno 公共定价页（构建号 unknown）：网页文本与独立 HTTP 复核均显示四档；`references/modes.md`「套餐价格与额度」 | unknown | unknown | 公布价与额度已复核；账户实价、地区优惠及实际用量为 unknown | Codex | open |
 | 账号与登录（Google OAuth） | covered | browser | verified | `SKILL.md:24-29` | unknown | unknown | webdriver 缓解是经验值 | maintainers | stable |
 | API / 插件面（端点、参数、限额） | unknown | api | none | — | unknown | unknown | 待 T8；只记端点与限额，不记密钥 | — | open |
 | 跨工具适配（ego-browser ↔ Playwright/CDP） | partial | browser + playwright | observed | `references/tool-adapters.md` | n/a | n/a | 首版对照表，待各工具实测 | maintainers | open |
@@ -66,7 +66,8 @@
 
 | 日期 | 能力域 | 观察 A | 观察 B | 裁决 |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| 2026-12-03 | Free 下载额度 | 2026-11 Suno v6 快照 `SKILL.md:15` 记录「无成品下载」 | Suno 公共定价页写无月额度；[官方 FAQ](https://help.suno.com/en/articles/13614785) 写累计最多 7 次试用 | 保留历史观察；月额度与试用额度分别记录，实际账户资格 unknown |
+| 2026-12-03 | Studio 套餐 | 2026-11 Suno v6 快照 `SKILL.md:15` 将 Studio 与 Pro/Premier 的解锁能力并列 | [Suno 公共定价比较表](https://suno.com/pricing) 将 Studio 列入 Premier、Platinum，Pro 列未包含 | 当前公开方案见 T7；实际账户入口 unknown |
 
 ## 更新记录
 
