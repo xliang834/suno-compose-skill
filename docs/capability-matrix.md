@@ -59,7 +59,7 @@
 | 额度与定价 | partial | browser | observed | `SKILL.md:15` | unknown | unknown | 2026-11 快照，会变；待 T7 复核 | — | open |
 | 账号与登录（Google OAuth） | covered | browser | verified | `SKILL.md:24-29` | unknown | unknown | webdriver 缓解是经验值 | maintainers | stable |
 | API / 插件面（端点、参数、限额） | unknown | api | none | — | unknown | unknown | 待 T8；只记端点与限额，不记密钥 | — | open |
-| 跨工具适配（ego-browser ↔ Playwright/CDP） | partial | browser + playwright | observed | `references/tool-adapters.md` | n/a | n/a | 首版对照表，待各工具实测 | maintainers | open |
+| 跨工具适配（ego-browser ↔ Playwright/CDP） | partial | browser | observed | 2026-12-03 / Playwright Core 1.65.2、Chrome 158.0.8127.88；本地 DOM、输入及遮挡复验通过，Suno `/me` 与 `/create` 匿名跳转登录；见 `references/tool-adapters.md` T1 | n/a | n/a | 已登录 Suno UI 版本和设源 → Extend → 验证均 unknown | Codex | open |
 | 插件通道（via-plugin 记录机制） | partial | plugin | documented-by-plugin | `references/via-plugin.md` | any | — | 骨架已定，实测待 T9 | maintainers | open |
 
 ## Diff notes（冲突与待裁决）

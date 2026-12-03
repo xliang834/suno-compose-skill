@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- T1：修正 Playwright 映射，记录本地输入／遮挡复验与 Suno 匿名入口的登录边界。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。
