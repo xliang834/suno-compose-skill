@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- T6：补充 Library 歌单与链接分享的官方资料，并记录匿名 Library 与占位链接的只读结果。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。

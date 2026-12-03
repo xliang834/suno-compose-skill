@@ -53,7 +53,7 @@
 | Persona / Voice | missing | unknown | none | — | unknown | unknown | 待 T2；可能与账号绑定，注意不要记录个人 Voice | — | open |
 | Stems 分轨 | missing | unknown | none | — | unknown | unknown | 待 T3；需付费 | — | open |
 | Lyrics AI / 歌词工具 | missing | browser | none | — | unknown | unknown | 待 T4 | — | open |
-| Playlist 与分享 | missing | browser | none | — | unknown | unknown | 待 T6 | — | open |
+| Playlist 与分享 | partial | browser | observed | 2026-12-03 / Suno Web 构建号 unknown：匿名 Library 跳转登录，占位歌单链接返回 404；`references/upload-and-login.md`「Library 歌单与链接分享」附官方文档 | API/MCP | 歌单列表、创建、添加和移除有 schema（Suno 0.1.0，2026-12-03，运行未测） | 登录后菜单、匿名访问权限和旧链接撤销待复验 | Codex | open |
 | Speech / Visuals 模式 | partial | browser | observed | `SKILL.md:13-14` | unknown | unknown | 只看到入口，未验证行为 | — | open |
 | 批量与队列（批量生成/排程） | missing | unknown | none | — | unknown | unknown | 改名已覆盖，批量生成未验证 | — | open |
 | 额度与定价 | partial | browser | observed | `SKILL.md:15` | unknown | unknown | 2026-11 快照，会变；待 T7 复核 | — | open |
