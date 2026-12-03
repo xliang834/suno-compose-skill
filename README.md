@@ -46,27 +46,38 @@ git clone https://github.com/xliang834/suno-compose-skill "$env:USERPROFILE\.dsh
 ## 目录
 
 ```
-SKILL.md                       技能正文（≤ 8KB，先读这个）
-references/prompting.md        元标签、Style 公式、Exclude Styles、上传音频的坑
-references/modes.md            五种模式语义、时长换算、付费墙
-references/upload-and-login.md 登录、Lexical 注入、Duration、布局与稳定性
-index.js                       插件入口：读 SKILL.md → ctx.skills.register()
-cordis.patch.yml               bundle 层：insert 本插件
-locale/{zh,en}.json            插件管理界面文案
-icon.svg                       原创图标
+SKILL.md                        技能正文（先读这个）
+references/prompting.md         元标签、Style 公式、Exclude Styles、上传音频的坑
+references/modes.md             五种模式语义、时长换算、付费墙
+references/upload-and-login.md  登录、Lexical 注入、Duration、布局与稳定性
+references/tool-adapters.md     ego-browser ↔ Playwright / CDP 映射
+docs/capability-matrix.md       能力台账（唯一「覆盖了什么」的出处）
+docs/tasks.{zh,en}.md           任务单 T1–T8
+docs/onboarding.{zh,en}.md      新人五步上手 + 可复制 prompt
+docs/execution-layer.{zh,en}.md optional/ 执行层规范
+AGENTS.md / AGENTS.zh.md        协作者 agent 契约
+index.js                        插件入口：读 SKILL.md → ctx.skills.register()
+cordis.patch.yml                bundle 层：insert 本插件
+locale/{zh,en}.json             插件管理界面文案
+icon.svg                        原创图标
+optional/                       唯一允许放可执行扩展的目录（默认空）
 ```
 
-## 边界
+## 协作与贡献
 
-- 只提供知识与流程，**不代替你操作**，也不消耗任何额度。
-- 输入凭据、人机验证、支付一律由本人完成；本仓库不包含任何 cookie、token 或账号信息。
-- 上传他人作品做 cover/remix 的侵权责任由使用者承担。
+- 给 agent 的契约：`AGENTS.md`（英文，Codex 等原生读取）；中文镜像 `AGENTS.zh.md`。
+- 上手五步（含两段可直接粘贴的 prompt）：`docs/onboarding.zh.md`。
+- 新增能力先登记：在 `docs/tasks.zh.md` 认领 T 编号 → 更新 `SKILL.md`/`references/` 与 `docs/capability-matrix.md` → `npm run check` → PR。
+- PR 用模板填写「能力 diff」表与 check 输出；CI 会自动跑同样的校验。
+- 硬规则：只读盘点先行、花额度先问、不下载 Suno 产物、不提交任何密钥。
 
 ## 开发
 
 ```bash
-npm run check   # 校验 frontmatter、JSON、bundle patch 与隐私串
+npm run check   # frontmatter / locale / bundle patch / 引用完整性 / 版本戳 / 隐私串
 ```
+
+CI（`.github/workflows/check.yml`）在 push main 与 PR 上跑同一脚本。
 
 ## License
 
@@ -83,3 +94,11 @@ A field guide to operating Suno with a browser-automation agent, shipped as a DS
 - Covers prompting structure, Remix/Extend/Replace semantics, Lexical lyric injection, Duration keyboard control, layout traps, and paywalls.
 - Not affiliated with Suno. Interface notes are versioned to the 2026-11 UI; verify selectors live before acting.
 - Knowledge only: this repository never operates Suno on its own and never spends credits.
+
+## Collaboration
+
+- Agent contract: `AGENTS.md`; Chinese mirror: `AGENTS.zh.md`.
+- Five-step onboarding with copy-paste prompts: `docs/onboarding.en.md`.
+- Coverage ledger: `docs/capability-matrix.md`; claimable tasks: `docs/tasks.en.md`.
+- Executable extras only under `optional/` and only under `docs/execution-layer.en.md`.
+- PRs use the template (capability diff + check output); CI runs the same check.

@@ -1,5 +1,7 @@
 # 登录、歌词注入与交互细节
 
+> 版本：ego-browser 0.15.x（DSH）/ Suno v6 UI / 2026-11 观察；工具名按参考实现写，映射见 tool-adapters.md。
+
 ## 登录（Suno + Google OAuth）
 - Suno 用 Google OAuth + 通行密钥（passkey），会跳到 `accounts.google.com`。
 - 自动化浏览器默认 `navigator.webdriver === true`，Google 风控会跳 `signin/rejected`（「无法登录」）。

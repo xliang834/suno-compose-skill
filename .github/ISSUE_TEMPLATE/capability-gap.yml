@@ -1,0 +1,83 @@
+name: Capability gap
+description: Record a Suno capability that this skill does not cover yet (or covers wrongly).
+title: "T?: "
+labels: ["capability-gap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One gap per issue. Fill in evidence, not guesses. Do not attach tokens, cookies or account ids.
+  - type: input
+    id: task
+    attributes:
+      label: Task id
+      description: T1–T8 from docs/tasks.zh.md / docs/tasks.en.md, or "new" if none fits.
+      placeholder: T4
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Capability domain
+      description: Pick the closest row in docs/capability-matrix.md.
+      options:
+        - text-to-song
+        - lyrics AI
+        - style / meta tags
+        - Cover
+        - Remix
+        - Extend
+        - Get Full Song
+        - Replace Section
+        - Persona / Voice
+        - Stems
+        - Playlist / sharing
+        - Speech / Visuals
+        - batch / queue
+        - credits / pricing
+        - account / login
+        - API surface
+        - tool adapters
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Current status in the repo
+      options: [missing, partial, unknown, covered-but-wrong]
+    validations:
+      required: true
+  - type: textarea
+    id: plugin
+    attributes:
+      label: Built-in plugin behaviour
+      description: Plugin type (api / browser / unknown) and what it can do — tool names, parameters, limits. Read-only facts only.
+      placeholder: |
+        type: api
+        tool: suno_generate
+        params: prompt, style, duration
+        limits: ...
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Date, UI version or plugin schema, and what you actually observed.
+      placeholder: |
+        2026-12-03, Suno v6 UI
+        - observed: ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: credits
+    attributes:
+      label: Credit safety
+      options:
+        - label: I did not run any credit-spending or download action while investigating.
+          required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: What must the repository say for this issue to be closed?
+    validations:
+      required: true

@@ -1,5 +1,7 @@
 # 提示词与歌词：细节
 
+> 版本：Suno v6 UI / 2026-11 观察；选择器与文案执行前用 DOM 实时校验。
+
 ## 元标签字典
 - 结构：`[Intro]` `[Verse]` `[Pre-Chorus]` `[Chorus]` `[Bridge]` `[Interlude]` `[Outro]` `[Hook]`
 - 演奏：`(Instrumental)` `(Guitar Solo)` `(Drum Fill)` `(Silence)` `(Spoken)`

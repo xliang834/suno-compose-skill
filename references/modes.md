@@ -1,5 +1,7 @@
 # 模式语义：Cover / Remix / Extend / Get Full Song / Replace Section
 
+> 版本：Suno v6 UI / 2026-11 观察；付费墙与额度以官方页面为准。
+
 ## Cover
 - 保持原曲核心（含唱法），只换风格 / 流派。
 - 单次 Cover **无法做段落级编曲或唱法变化**：Style 里写的「opening → dissolves → finally」这类时间线会被当成整首的全局混合。
