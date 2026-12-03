@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- T4 记录歌词生成的历史网页入口、插件 Simple/Custom 的取舍及待验证的网页回填与额度。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。

@@ -43,7 +43,7 @@
 | 能力域 / Domain | 现状 | 通道 | 证据等级 | 证据 | 内置插件类型 | 插件能否做 | 差异备注 | 负责人 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 文生歌（Create → Simple/Advanced） | covered | browser | verified | `SKILL.md:12-15` | unknown | unknown | 免费版与 v6 模型差异只在额度层验证过 | maintainers | stable |
-| 歌词生成（Suno 自带歌词 AI） | missing | browser | none | — | unknown | unknown | 待 T4 | — | open |
+| 歌词生成（Suno 自带歌词 AI） | partial | browser | observed | 2026-12-03 匿名访问 [Create](https://suno.com/create) 跳到登录页，当前 UI 版本 `unknown`；[v4 发布文档](https://suno.com/blog/v4) 2024-11-19 记录 Custom → Write with Suno → ReMi | API/MCP | 见「Lyrics AI / 歌词工具」 | 网页历史入口有官方来源；当前控件、语言与风格、回填及额度 `unknown` | maintainers | open |
 | 风格与元标签（Style 六要素） | covered | browser | verified | `SKILL.md:55-59` | unknown | unknown | 元标签是概率性提示 | maintainers | stable |
 | Cover（保原曲换风格） | covered | browser | verified | `SKILL.md:38-42` | unknown | unknown | 单次 Cover 不做段落演变 | maintainers | stable |
 | Remix（切换音频源） | covered | browser | verified | `SKILL.md:39` | unknown | unknown | 入口在 clip 的 Remix 按钮 | maintainers | stable |
@@ -52,7 +52,7 @@
 | Replace Section（局部重写） | covered | browser | verified | `references/modes.md` | unknown | unknown | 只能按自动分段选，需 Pro | maintainers | stable |
 | Persona / Voice | missing | unknown | none | — | unknown | unknown | 待 T2；可能与账号绑定，注意不要记录个人 Voice | — | open |
 | Stems 分轨 | missing | unknown | none | — | unknown | unknown | 待 T3；需付费 | — | open |
-| Lyrics AI / 歌词工具 | missing | browser | none | — | unknown | unknown | 待 T4 | — | open |
+| Lyrics AI / 歌词工具 | partial | plugin | documented-by-plugin | 2026-12-03 / Suno 插件 0.1.0，`audio_create` 文档声明 Simple 写词并生成歌曲，`audio_lyrics_alignment` 返回已有歌词的逐词时序；见 `references/via-plugin.md` T4 | API/MCP | 随歌曲生成 | 独立起草、改写或回填工具未见于当前 schema；独立试用 `unknown` | maintainers | open |
 | Playlist 与分享 | missing | browser | none | — | unknown | unknown | 待 T6 | — | open |
 | Speech / Visuals 模式 | partial | browser | observed | `SKILL.md:13-14` | unknown | unknown | 只看到入口，未验证行为 | — | open |
 | 批量与队列（批量生成/排程） | missing | unknown | none | — | unknown | unknown | 改名已覆盖，批量生成未验证 | — | open |

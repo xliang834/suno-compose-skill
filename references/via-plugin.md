@@ -9,6 +9,15 @@
 一个更完整的 Suno 插件，走的是 API 或工具调用——两条通道的坑完全不同，混写会让两边都失真。
 所以：**浏览器通道留在正文，插件通道集中在这里**，靠矩阵的「通道」列区分。
 
+### 歌词生成与已有歌词（T4，通道 plugin）
+
+- 证据等级 `documented-by-plugin`。2026-12-03 查阅 Suno 插件 0.1.0 的 `audio_create` 和 `audio_lyrics_alignment` 工具定义。
+- `audio_create` 的 Simple 接收 `description`，由 Suno 写词和风格后生成歌曲。Custom 接收自备的 `lyrics`，可附 `style` 和 `title`。把 `style` 同 `description` 提交会返回 400。
+- Simple 适合把起草歌词和作曲合为一次。要先审稿或逐句控制文本，用自己的歌词走 Custom。按工具说明，Suno 登录时每次生成两首并扣歌曲额度，具体扣点 `unknown`。
+- 当前工具列表中未见独立的歌词起草、改写或回填工具。`audio_lyrics_alignment(id)` 的输出是已有音频内的歌词和逐词时序。
+- 网页历史参照为 [Suno v4 发布文档](https://suno.com/blog/v4)（2024-11-19），它记录 Custom 歌词弹窗中的 Write with Suno → ReMi，可填写想写的内容。[Android Custom 帮助](https://help.suno.com/en/articles/3726721)（2025-12-19）列出自行填词和由 Suno 生成两种方式。
+- 2026-12-03 匿名只读访问 [Create](https://suno.com/create) 跳到登录页。当前网页版本、写词入口、可选语言与风格、结果回填及独立写词额度均为 `unknown`。未发起歌词或歌曲生成。
+
 ## 何时写进来
 
 - 插件能做、而浏览器路径明显更脆（批量、参数化、长任务）；
