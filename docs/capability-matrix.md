@@ -54,7 +54,9 @@
 | Stems 分轨 | missing | unknown | none | — | unknown | unknown | 待 T3；需付费 | — | open |
 | Lyrics AI / 歌词工具 | missing | browser | none | — | unknown | unknown | 待 T4 | — | open |
 | Playlist 与分享 | missing | browser | none | — | unknown | unknown | 待 T6 | — | open |
-| Speech / Visuals 模式 | partial | browser | observed | `SKILL.md:13-14` | unknown | unknown | 只看到入口，未验证行为 | — | open |
+| Speech / Visuals 模式 | partial | browser | observed | `SKILL.md:13-14`（2026-11 / Suno v6 UI）；2026-12-03 匿名访问 [Create](https://suno.com/create) 跳到登录页；[Speech 帮助](https://help.suno.com/en/articles/14617089)（2026-11-07）、[Visual Credits 帮助](https://help.suno.com/en/articles/14661185)（2026-11-17） | API/MCP | 见下列插件能力 | 官方帮助注明 Visuals 与 Songs 分开；Speech 是否与 Songs 共享、当前页面控件及生成行为 `unknown` | maintainers | open |
+| Speech 生成（插件） | partial | plugin | documented-by-plugin | 2026-12-03 / Suno 插件 0.1.0，`speech_create` schema 列出 `script` 或 `prompt`、配乐和时长；见 `references/via-plugin.md` T5 | API/MCP | 文档支持 | 只读 `account_usage()` 未标明 Speech 计费归属，实际扣点和额度池 `unknown` | maintainers | open |
+| Visuals 模型与额度目录（插件） | partial | plugin | observed | 2026-12-03 / Suno 插件 0.1.0，单次 `visuals_models()` 返回 3 个按次计价的图片模型、2 个按分辨率计秒的视频模型；见 `references/via-plugin.md` T5 | API/MCP | 目录读取已观察 | 生成、询价及实际扣款仅有 schema 或 `unknown` | maintainers | open |
 | 批量与队列（批量生成/排程） | missing | unknown | none | — | unknown | unknown | 改名已覆盖，批量生成未验证 | — | open |
 | 额度与定价 | partial | browser | observed | `SKILL.md:15` | unknown | unknown | 2026-11 快照，会变；待 T7 复核 | — | open |
 | 账号与登录（Google OAuth） | covered | browser | verified | `SKILL.md:24-29` | unknown | unknown | webdriver 缓解是经验值 | maintainers | stable |

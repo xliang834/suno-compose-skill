@@ -15,6 +15,19 @@
 - 插件行为与 UI 不一致（值得记下来的差异本身就是知识）；
 - 你想知道「这件事该走插件还是走 UI」。
 
+### Speech（T5，通道 plugin）
+
+- 证据等级 `documented-by-plugin`。2026-12-03 查阅 Suno 插件 0.1.0 的 `speech_create`。
+- `script` 逐字朗读，`prompt` 让 Suno 写口播词，两者二选一。`style` 仅配 `script`，另有 `backing_music`、`voice_id` 和 `duration`（15–360 秒）。输出是异步音频片段，工具说明要求 Speech 授权。
+- [Speech beta 官方帮助](https://help.suno.com/en/articles/14617089)（2026-11-07）列出 Create 中的 Simple 提示词、Advanced 的 Script 与 Tone，并注明网站向所有套餐提供 beta。同日只读 `account_usage()` 返回 `metered_features` 与 `suno_account.credits_remaining`，未提供可判定 Speech 扣点归属的字段。实际 Speech 扣点与 Songs 是否共用余额仍为 `unknown`。
+- 2026-12-03 匿名访问 [Create](https://suno.com/create) 跳到登录页，当前网页版本与控件 `unknown`，本轮未发起 Speech 生成。
+
+### Visuals（T5，通道 plugin）
+
+- 证据等级 `observed`（仅目录）。2026-12-03 用 Suno 插件 0.1.0 只读调用 `visuals_models()`，返回 `defaults` 和 `models`。3 个图片模型有 `credits_per_generation`，2 个视频模型有 `credits_per_second`；默认项涵盖文生图、文生视频、图生视频。
+- 证据等级 `documented-by-plugin`（生成契约）。`image_create(prompt,model,aspect)` 和 `video_create(prompt,model,duration_s,resolution,…)` 异步返回生成任务；视频说明为 5–15 秒。工具文档记载 `dry_run:true` 只询价，生成可遇到 400 `prompt_refused` 或 429 `moderation_limited`。
+- [Visual Credits 官方帮助](https://help.suno.com/en/articles/14661185) 与 [Visuals 发布说明](https://suno.com/release-notes)（2026-11-17）注明图片、视频及会生成新视觉内容的编辑使用 Visual Credits，与 Songs 额度分开。本轮未执行询价、生成或编辑，实际扣款 `unknown`。
+
 ## 每条能力的记录格式（≤ 15 行）
 
 ```markdown

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- T5 补充 Speech 生成契约、Visuals 模型目录实测及官方公布的 Visual Credits 边界。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。
