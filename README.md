@@ -1,5 +1,7 @@
 # suno-compose-skill
 
+[![check](https://github.com/xliang834/suno-compose-skill/actions/workflows/check.yml/badge.svg)](https://github.com/xliang834/suno-compose-skill/actions/workflows/check.yml)
+
 用浏览器自动化做 Suno（suno.com）AI 音乐创作的一套**实操经验**，打包成 DSH 插件 + 可独立使用的技能文件。
 
 > 社区经验整理，与 Suno 官方**无任何关联**。文中界面结论基于 2026-11 的 Suno v6；Suno 随时会改 UI、额度与价格，执行前请用 DOM 实时校验选择器。
