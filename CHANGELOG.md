@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- T8：记录 Suno MCP 0.1.0 工具、参数、额度与拒绝契约，保留跨通道差异。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。
