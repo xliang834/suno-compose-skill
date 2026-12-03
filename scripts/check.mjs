@@ -61,7 +61,7 @@ for (const locale of ['zh', 'en']) {
 if (statSync(join(root, 'icon.svg')).size > 256 * 1024) failures.push('icon.svg exceeds 256 KiB')
 
 // 5. privacy scan (owner handle in the repository URL is expected and allowed)
-const blocked = ['C:\\Users\\', 'xliang834', 'hkust', '@connect.', 'ghp_', 'github_pat_']
+const blocked = ['C:\\Users\\', 'xliang834@', 'hkust', '@connect.', 'ghp_', 'github_pat_']
 const scanned = ['README.md', 'SKILL.md', 'CHANGELOG.md', 'package.json', 'index.js',
   'references/prompting.md', 'references/modes.md', 'references/upload-and-login.md',
   'locale/zh.json', 'locale/en.json']
