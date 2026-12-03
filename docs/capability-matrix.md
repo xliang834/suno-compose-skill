@@ -60,7 +60,7 @@
 | 账号与登录（Google OAuth） | covered | browser | verified | `SKILL.md:24-29` | unknown | unknown | webdriver 缓解是经验值 | maintainers | stable |
 | API / 插件面（端点、参数、限额） | unknown | api | none | — | unknown | unknown | 待 T8；只记端点与限额，不记密钥 | — | open |
 | 跨工具适配（ego-browser ↔ Playwright/CDP） | partial | browser + playwright | observed | `references/tool-adapters.md` | n/a | n/a | 首版对照表，待各工具实测 | maintainers | open |
-| 插件通道（via-plugin 记录机制） | partial | plugin | documented-by-plugin | `references/via-plugin.md` | any | — | 骨架已定，实测待 T9 | maintainers | open |
+| 插件通道（via-plugin 记录机制） | partial | plugin | observed | 2026-12-03 / Suno 插件 0.1.0；`library_list(limit=3)` 返回 3 条，`visuals_models()` 两次返回 5 个模型；匿名浏览器曲库跳登录，见 `references/via-plugin.md` T9 | API/MCP | 曲库及模型目录读取已观察 | 已登录 UI 对照、额度前后值和插件文生歌 unknown | Codex | open |
 
 ## Diff notes（冲突与待裁决）
 

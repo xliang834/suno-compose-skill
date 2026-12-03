@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- T9：记录插件曲库与 Visuals 模型目录的只读结果，以及匿名网页曲库的登录边界。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。
