@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Suno Compose",
+    "description": "Suno operation know-how (text-to-song, cover/remix, Extend, Replace Section, and the pitfalls) registered as a DSH skill.",
+    "detail": "Registers the `suno-compose` skill: prompting method, Lexical lyric injection, Duration keyboard control, the source-clip and Extend workflows, paywalls and credit boundaries. Knowledge and procedure only — it never operates Suno for you or spends credits."
+  }
+}

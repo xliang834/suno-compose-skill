@@ -1,0 +1,46 @@
+{
+  "name": "suno-compose-skill",
+  "version": "0.1.0",
+  "description": "DSH bundle + skill: operating Suno (suno.com) with a browser automation agent — text-to-song, upload audio for cover/remix, Extend, Get Full Song, Replace Section, and the pitfalls that actually cost credits.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "dsh-skill",
+    "suno",
+    "ai-music",
+    "browser-automation"
+  ],
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "SKILL.md",
+    "references",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiranliang/suno-compose-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xiranliang/suno-compose-skill/issues"
+  }
+}

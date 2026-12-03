@@ -1,0 +1,6 @@
+# Bundle layer for suno-compose-skill.
+# Loads the skill provider plugin; the plugin itself registers the
+# "suno-compose" skill through the host skills service at apply time.
+- insert:
+    - id: suno-compose-skill
+      name: suno-compose-skill
