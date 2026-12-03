@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — 2026-12-03
+
+- 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。
+- 新增 `references/via-plugin.md`：插件通道记录格式、三条硬规则、证据升级路径；新增矩阵「插件通道」行。
+- `docs/tasks.{zh,en}.md` 新增 T9「插件通道实测」。
+- `AGENTS.md` / `AGENTS.zh.md` / `docs/onboarding.*` 补证据分级规则：插件自述不得冒充已验证结论。
+- `SKILL.md` 第 13 节与参考文件列表加入插件通道。
+
 ## 0.2.0 — 2026-12-03
 
 - 新增协作者契约 `AGENTS.md`（英文）+ `AGENTS.zh.md`（镜像）：硬规则、阅读顺序、6 步工作流、完成定义。

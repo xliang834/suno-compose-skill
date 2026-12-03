@@ -30,7 +30,10 @@ Your output is prose, tables and evidence — not speculative Suno features.
 3. **No secrets.** Never commit cookies, tokens, keys or account identifiers. Credentials only via
    environment variables at run time; `optional/` scripts must document the variable, not its value.
 4. **Every claim needs evidence:** date + UI version + what you observed, e.g.
-   `> 版本：Suno v6 / 2026-11` for UI facts, `> Version: …` in English files.
+   `> 版本：Suno v6 / 2026-11` for UI facts, `> Version: …` in English files. Grade it:
+   `documented-by-plugin` (plugin docs/self-report, unverified) → `observed` (one run) →
+   `verified` (re-run, failure paths included). Only `verified` facts may be stated as
+   conclusions in `SKILL.md`; everything else stays in the matrix or `references/via-plugin.md`.
 5. **Verify live, never guess selectors.** Read the DOM (`getBoundingClientRect`, `aria-*`) at run
    time. If you cannot verify, mark the row `unknown` instead of writing a confident sentence.
 6. **Never overwrite a disagreeing claim silently.** Record the conflict in

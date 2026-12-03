@@ -68,12 +68,18 @@ gh pr create --fill
 - **Do not let it write code** here: this is a knowledge repo. Executable extras go in `optional/`
   after reading `docs/execution-layer.en.md`.
 - **Mark unverifiable rows `unknown`** — a documented unknown beats an invented fact.
+- **Grade plugin self-report first.** Anything from plugin docs/self-report starts at
+  `documented-by-plugin` and only goes into the matrix and `references/via-plugin.md`; one
+  authorized run upgrades it to `observed`; re-verification makes it `verified` and eligible for
+  `SKILL.md`.
 
 ## 4. Pre-submit checklist
 
 - [ ] `npm run check` green
 - [ ] One content source + matching matrix row (+ CHANGELOG Unreleased)
 - [ ] Every new claim has evidence (date/version/observation)
+- [ ] New claims carry an evidence grade (`documented-by-plugin` / `observed` / `verified`); only
+      `verified` ones entered the main text
 - [ ] No personal paths, accounts or tokens
 - [ ] No credits spent, no downloads
 - [ ] PR title starts with the task id (`T4: ...`)

@@ -26,6 +26,9 @@ Suno（suno.com）。任何编辑本仓库的 agent（Codex、DSH、Claude…）
 3. **不写密钥。** 不提交 cookie、token、key 或账号标识。凭据只走运行时环境变量；`optional/` 脚本
    只写变量名，不写值。
 4. **每条结论都要证据：** 日期 + 界面版本 + 你观察到的现象，例如 `> 版本：Suno v6 / 2026-11`。
+   证据要分级：`documented-by-plugin`（插件文档/自述，未实跑）→ `observed`（实跑一次）→ `verified`
+   （复验过，含失败路径）。只有 `verified` 能当结论写进 `SKILL.md`，其余只进矩阵或
+   `references/via-plugin.md`。
 5. **实时校验，不猜选择器。** 运行时读 DOM（`getBoundingClientRect`、`aria-*`）。验证不了就把该行
    标 `unknown`，不要写成确定句。
 6. **不静默覆盖冲突结论。** 把分歧记进 `docs/capability-matrix.md` 的「差异备注」，两种观察都保留。
