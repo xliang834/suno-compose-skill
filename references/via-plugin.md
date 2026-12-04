@@ -9,11 +9,33 @@
 一个更完整的 Suno 插件，走的是 API 或工具调用——两条通道的坑完全不同，混写会让两边都失真。
 所以：**浏览器通道留在正文，插件通道集中在这里**，靠矩阵的「通道」列区分。
 
+### 歌词生成与已有歌词（T4，通道 plugin）
+
+- 证据等级 `documented-by-plugin`。2026-12-03 查阅 Suno 插件 0.1.0 的 `audio_create` 和 `audio_lyrics_alignment` 工具定义。
+- `audio_create` 的 Simple 接收 `description`，由 Suno 写词和风格后生成歌曲。Custom 接收自备的 `lyrics`，可附 `style` 和 `title`。把 `style` 同 `description` 提交会返回 400。
+- Simple 适合把起草歌词和作曲合为一次。要先审稿或逐句控制文本，用自己的歌词走 Custom。按工具说明，Suno 登录时每次生成两首并扣歌曲额度，具体扣点 `unknown`。
+- 当前工具列表中未见独立的歌词起草、改写或回填工具。`audio_lyrics_alignment(id)` 的输出是已有音频内的歌词和逐词时序。
+- 网页历史参照为 [Suno v4 发布文档](https://suno.com/blog/v4)（2024-11-19），它记录 Custom 歌词弹窗中的 Write with Suno → ReMi，可填写想写的内容。[Android Custom 帮助](https://help.suno.com/en/articles/3726721)（2025-12-19）列出自行填词和由 Suno 生成两种方式。
+- 2026-12-03 匿名只读访问 [Create](https://suno.com/create) 跳到登录页。当前网页版本、写词入口、可选语言与风格、结果回填及独立写词额度均为 `unknown`。未发起歌词或歌曲生成。
+
 ## 何时写进来
 
 - 插件能做、而浏览器路径明显更脆（批量、参数化、长任务）；
 - 插件行为与 UI 不一致（值得记下来的差异本身就是知识）；
 - 你想知道「这件事该走插件还是走 UI」。
+
+### Speech（T5，通道 plugin）
+
+- 证据等级 `documented-by-plugin`。2026-12-03 查阅 Suno 插件 0.1.0 的 `speech_create`。
+- `script` 逐字朗读，`prompt` 让 Suno 写口播词，两者二选一。`style` 仅配 `script`，另有 `backing_music`、`voice_id` 和 `duration`（15–360 秒）。输出是异步音频片段，工具说明要求 Speech 授权。
+- [Speech beta 官方帮助](https://help.suno.com/en/articles/14617089)（2026-11-07）列出 Create 中的 Simple 提示词、Advanced 的 Script 与 Tone，并注明网站向所有套餐提供 beta。同日只读 `account_usage()` 返回 `metered_features` 与 `suno_account.credits_remaining`，未提供可判定 Speech 扣点归属的字段。实际 Speech 扣点与 Songs 是否共用余额仍为 `unknown`。
+- 2026-12-03 匿名访问 [Create](https://suno.com/create) 跳到登录页，当前网页版本与控件 `unknown`，本轮未发起 Speech 生成。
+
+### Visuals（T5，通道 plugin）
+
+- 证据等级 `observed`（仅目录）。2026-12-03 用 Suno 插件 0.1.0 只读调用 `visuals_models()`，返回 `defaults` 和 `models`。3 个图片模型有 `credits_per_generation`，2 个视频模型有 `credits_per_second`；默认项涵盖文生图、文生视频、图生视频。
+- 证据等级 `documented-by-plugin`（生成契约）。`image_create(prompt,model,aspect)` 和 `video_create(prompt,model,duration_s,resolution,…)` 异步返回生成任务；视频说明为 5–15 秒。工具文档记载 `dry_run:true` 只询价，生成可遇到 400 `prompt_refused` 或 429 `moderation_limited`。
+- [Visual Credits 官方帮助](https://help.suno.com/en/articles/14661185) 与 [Visuals 发布说明](https://suno.com/release-notes)（2026-11-17）注明图片、视频及会生成新视觉内容的编辑使用 Visual Credits，与 Songs 额度分开。本轮未执行询价、生成或编辑，实际扣款 `unknown`。
 
 ## 每条能力的记录格式（≤ 15 行）
 
@@ -71,6 +93,7 @@
 - `visuals_models()` 列计价模型。`image_create(prompt, model, aspect, …)` 按生成计价；`video_create` 另有分辨率、5–15 秒时长、首尾帧、歌曲起点及口型参数，按分辨率与秒数计价。两者有 `dry_run`，使用独立 Visuals credits。
 - `sequence_create`／`sequence_get`／`sequence_list`／`sequence_update` 建立、查看或修改分镜，`sequence_generate(id, step, shots, dry_run, …)` 最多 8 镜头。`sequence_export(id)` 与 `video_assemble(song_id, clips, …)` 渲染免费，生成分镜计额度。`visuals_library` 分页，`visuals_show`／`visuals_wait` 取指定项，`characters_list`／`characters_save` 管理角色素材。
 - `visuals_upload_create(file, bytes, content_type)`／`visuals_upload_complete(id)` 支持图片 ≤10 MB、视频 ≤500 MB；未同意上传条款可返回 403。Visuals 授权不足可返回 404；生成可返回 400 `prompt_refused`，或要求停止的 429 `moderation_limited`。
+
 ## Persona 与 Voice（T2，通道：plugin）
 
 - 证据 `documented-by-plugin`。2026-12-03 查阅 Suno 插件 `0.1.0` 的 `voices_list` 和 `voices_start` schema。
@@ -81,13 +104,27 @@
 - 对他人 Cover／Extend 中的新唱段，[Voices FAQ](https://help.suno.com/en/articles/11362433) 与[产品页](https://suno.com/voices) 对能否保留原 Voice 的描述不同。Persona 在 Cover／Extend 的复用和生成行为为 `unknown`。
 - 只读入口观察 `observed`（2026-12-03，匿名 Suno 网页，构建版本 `unknown`）。访问 `/create` 和 `/me/personas` 均跳到登录页。登录后的菜单与试用为 `unknown`。
 
-## 实测记录（等 T9 填写）
+## Stems 分轨（T3，通道：plugin）
 
-> 还没有任何实测记录。**不要凭印象填写。**
+- 证据 `documented-by-plugin`。2026-12-03 查阅 Suno 插件 `0.1.0` 的 `audio_stems_create` 和 `audio_stems_retrieve` schema。
+- `audio_stems_create(id, mode, idempotency_key?)` 异步启动。`two` 每套为人声与伴奏，`twelve` 每套为 12 个部件。两种模式各出两套，共 4／24 条音轨。
+- `audio_stems_retrieve(id, group_id)` 查询，`pending` 后可能为 `complete`、`partial` 或 `error`。`partial` 表示部分音轨完成，每条音轨的 `audio_id` 指向曲库中的独立 clip。
+- `two` 每套 5 credits，`twelve` 每套 25 credits，两套均完成人声轨时共 10／50 credits。以各套人声轨完成时计费，人声轨失败的套数不扣。启动前取得明确授权。
+- 仅接受本人曲库内已完成且至多 16 分钟的歌曲，已有 stem 无法再次分离。需 `generate.stems`，API key 返回 403 `user_principal_required`。重复请求应保留 `idempotency_key`，相同键值换源或模式返回 409。
+- 浏览器对照（2026-12-03 读官网，应用构建版本 `unknown`）。[帮助页](https://help.suno.com/en/articles/13925185) 记录 Workspace／Library → More Actions → Get Stems，Studio 时间线菜单 → Split Stems。[定价页](https://suno.com/pricing) 记 Free 不含分轨，Pro 有 Auto 与 Split from Mix，Premier／Platinum 再加 Advanced Split。
+- [分轨产品页](https://suno.com/stem-separation) 写 Auto 最多 12 轨，50 credits。Split from Mix 可选单一声部，另得其余混音，两轨 20 credits。它与插件固定人声／伴奏的 `two` 在选择方式和计价单位上有差异。Free 登录后的菜单、拦截提示和扣点均为 `unknown`。
+
+## T9 实测记录
+
+> 版本：Suno 插件 0.1.0 / 2026-12-03；Playwright Core 1.65.2、Chrome 158.0.8127.88 / 同日；已登录 Suno UI 版本 unknown。
 
 | 日期 | 能力 | 通道 | 结果 | 消耗 |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| 2026-12-03 | 列最近歌曲 | plugin | `library_list({limit: 3})` 成功返回 3 条；只记录条数 | schema 记载曲库读免歌曲额度；未核对前后余额 |
+| 2026-12-03 | 查 Visuals 模型目录 | plugin | `visuals_models({})` 两次返回 `defaults` 与 5 个模型；3 个图片模型有每次生成计价字段，2 个视频模型有按分辨率计秒字段 | 读取目录；未调用生成或询价 |
+| 2026-12-03 | 曲库入口 | browser | 在干净匿名上下文访问 `/me`，跳转登录路由；未见可见搜索框 | 只读访问 |
+
+插件曲库读取和目录返回均记 `observed`。曲库插件调用使用现有连接，匿名浏览器到达登录边界。已登录曲库内容、两通道的结果与额度对照，以及插件文生歌仍为 `unknown`。
 
 ## 关联
 
