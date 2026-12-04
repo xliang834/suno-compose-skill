@@ -43,6 +43,35 @@
 
 升级一次就更新矩阵对应行的「证据等级」，并在下面补一段实测记录。
 
+## T8 Suno MCP 工具契约
+
+> 版本：Suno 插件 0.1.0 / 2026-12-03。包清单与 MCP 配置显示 HTTPS Streamable HTTP，会话暴露下列 59 个工具 schema。以下能力语义为 `documented-by-plugin`，当前运行权限、精确费率和直接 HTTP 访问条件未明示时记 `unknown`。矩阵通道为 `plugin`。工具名省略宿主添加的命名空间。
+
+### 音乐生成与加工（通道 `plugin`）
+
+- `audio_create` 接受 `description`（Simple）或 `lyrics`（Custom，可带 `style`、`title`）。混用模式可返回 400，纯器乐允许省略两者。还有 `duration`、`duration_guidance`、`duration_strict`、`vocal_gender`、`voice_id`、`workspace_id`、`midi_upload_id`。Suno 登录下，每次两首并扣歌曲额度，准确扣点 unknown。Simple 的 `reference_audio_ids` 最多 10 首，提示词编辑的精确音频选区 unknown。
+- `audio_covers_create(id, lyrics, style, voice_id, …)`、`audio_extensions_create(id, continue_at, …)`、`audio_mashups_create(id, additional_audio_id, …)` 要求来源已完成；站内源不可见、无 remix 权限、仍在完成分别可返回 404、403、503。Cover 省略歌词默认器乐，指定声音仍唱。Extend 的起点相对输入片段，并返回延续段；`duration` 为 15–360 秒目标。
+- 生成参数 `model` 与 `custom_model_id` 互斥；`controls` 的影响度与怪诞度用 0–1、Variety 用整数 0–4。越界可返回 400，部分控制缺授权可返回 403。Cover／Extend schema 单独注明 Suno 登录时 Variety 非付费功能。`negative_style` 需要高级控制授权。`max_mode` 仅在用户明确指定且套餐支持时使用，额度倍率 unknown。支持 `idempotency_key` 的生成，同键改参返回 409。
+- `audio_full_song(id, idempotency_key)` 接收链尾，schema 记载合并免费，通常最多 20 段；站内源说明冲突见矩阵 Diff notes。`audio_retrieve(id)` 读取一条；`audio_wait(id | ids, until)` 最多 12 个，约 50 秒返回，`streaming` 可播放。
+- `speech_create(script | prompt, style, duration, backing_music, …)` 要求 Speech 授权，`prompt` 与 `style` 同传为 400，扣点 unknown。`sounds_create(description, loop, tempo, key, …)` 要求 Pro 或以上，产出两个音效，各扣 1 credit。
+- `audio_stems_create(id, mode, idempotency_key)` 与 `audio_stems_retrieve(id, group_id)` 提供 `two`／`twelve`，两套分别共 4／24 轨，每套 5／25 credits，人声轨成功才扣费。源须本人已完成歌曲、最长 16 分钟，stem 不能再拆。`audio_midi(id)` 要求 Premier 与对应权限，通常完成扣 10 credits，已有转写或指定生成式 stem 例外。
+- `audio_listen(id, question)`／`audio_listen_wait(id)` 免费听辨，最多 5 个待答、200 个／UTC 日，超限 429。`audio_analysis(id)`／`audio_lyrics_alignment(id)` 返回节拍、结构或字词时间，首次读取可能触发免费后台计算。
+
+### 曲库、账号和素材（通道 `plugin`）
+
+- `library_list`／`library_search` 支持 `cursor,limit,workspace_id,liked,visibility,downloaded,origin` 筛选，检索另有 `query`；`library_liked` 以游标分页，`audio_like`／`audio_unlike` 接收歌曲 `id`。schema 记载曲库读和整理免费。
+- `workspaces_list`／`workspaces_create`／`workspaces_update_clips` 按查询分页、名称创建或按 `id,add,remove` 移动歌曲。`playlists_list`／`playlists_list_clips` 支持分页；`playlists_create` 用名称、说明和可见性，`playlists_add_clips`／`playlists_remove_clips` 用 `id,clip_ids`；套餐差异 unknown。
+- `audio_edit(id, title, lyrics, caption)` 改歌曲资料，文本审核可返回 400。`audio_settings(id, visibility, can_remix)` 管理本人歌曲发布与 remix；公开发布限 100 次／UTC 日，remix 设置限 20 次／分钟。两者都要求 `library:write`，缺授权可返回 403。
+- `account_me()`／`account_usage()` 读取身份或套餐用量；`voices_list` 用 `own|loved`、查询和游标，`voices_start()` 把验证交给用户在 Suno 完成。`custom_models_list` 用 `own|shared`、查询和游标。部分工具只接受 Suno 登录，API key 路径可返回 403 或 409。
+- `audio_upload_create`／`audio_upload_complete` 接收附件或会话 `id`；`midi_upload_create`／`midi_upload_complete` 类似，完成给 `midi_upload_id`。文档称普通上传不扣歌曲额度。MIDI 的 256 KB 精确边界在创建与完成 schema 中措辞不同；完成时无音符或文件超限返回 400。
+- `audio_download` 与 `visuals_download` 在 schema 中可见，但矩阵下载域为 `n/a`。音频工具具有格式、权限和额度拒绝；Visuals 音乐视频可能返回 403 `clip_not_unlocked`。
+
+### Visuals（通道 `plugin`）
+
+- `visuals_models()` 列计价模型。`image_create(prompt, model, aspect, …)` 按生成计价；`video_create` 另有分辨率、5–15 秒时长、首尾帧、歌曲起点及口型参数，按分辨率与秒数计价。两者有 `dry_run`，使用独立 Visuals credits。
+- `sequence_create`／`sequence_get`／`sequence_list`／`sequence_update` 建立、查看或修改分镜，`sequence_generate(id, step, shots, dry_run, …)` 最多 8 镜头。`sequence_export(id)` 与 `video_assemble(song_id, clips, …)` 渲染免费，生成分镜计额度。`visuals_library` 分页，`visuals_show`／`visuals_wait` 取指定项，`characters_list`／`characters_save` 管理角色素材。
+- `visuals_upload_create(file, bytes, content_type)`／`visuals_upload_complete(id)` 支持图片 ≤10 MB、视频 ≤500 MB；未同意上传条款可返回 403。Visuals 授权不足可返回 404；生成可返回 400 `prompt_refused`，或要求停止的 429 `moderation_limited`。
+
 ## 实测记录（等 T9 填写）
 
 > 还没有任何实测记录。**不要凭印象填写。**

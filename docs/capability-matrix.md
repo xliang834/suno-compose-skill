@@ -58,7 +58,7 @@
 | 批量与队列（批量生成/排程） | missing | unknown | none | — | unknown | unknown | 改名已覆盖，批量生成未验证 | — | open |
 | 额度与定价 | partial | browser | observed | `SKILL.md:15` | unknown | unknown | 2026-11 快照，会变；待 T7 复核 | — | open |
 | 账号与登录（Google OAuth） | covered | browser | verified | `SKILL.md:24-29` | unknown | unknown | webdriver 缓解是经验值 | maintainers | stable |
-| API / 插件面（端点、参数、限额） | unknown | api | none | — | unknown | unknown | 待 T8；只记端点与限额，不记密钥 | — | open |
+| API / 插件面（端点、参数、限额） | partial | plugin | documented-by-plugin | 2026-12-03 / Suno 插件 0.1.0；可见 59 项工具 schema，输入、扣点和拒绝见 `references/via-plugin.md` T8 | API/MCP | 有工具契约 | 直接 HTTP 访问条件、未披露费率与运行级差异 unknown | Codex | open |
 | 跨工具适配（ego-browser ↔ Playwright/CDP） | partial | browser + playwright | observed | `references/tool-adapters.md` | n/a | n/a | 首版对照表，待各工具实测 | maintainers | open |
 | 插件通道（via-plugin 记录机制） | partial | plugin | documented-by-plugin | `references/via-plugin.md` | any | — | 骨架已定，实测待 T9 | maintainers | open |
 
@@ -66,7 +66,10 @@
 
 | 日期 | 能力域 | 观察 A | 观察 B | 裁决 |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| 2026-12-03 | Cover 歌词 | Suno v6 UI / 2026-11：网页设源会把 ASR 填入歌词框（`references/upload-and-login.md`） | Suno 插件 0.1.0：`audio_covers_create` 省略歌词默认器乐，指定 `voice_id` 仍会唱 | 两条通道分别保留，插件行为待复验 |
+| 2026-12-03 | Extend 时长 | Suno v6 UI / 2026-11：Duration 控制延续段长度（`references/modes.md`） | Suno 插件 0.1.0：`duration` 为 15–360 秒目标；`continue_at` 相对输入片段 | 实际生成长度 unknown |
+| 2026-12-03 | 站内源 Extend 链 | Suno 插件 0.1.0 随附 `make-a-song` 技能称站内源要回网站合并 | 同版 `audio_extensions_create` 与 `audio_full_song` schema 称 Suno 登录且有 remix 权限即可合并，站内源更早的祖先不计入 20 段 | 运行结果 unknown；保留两份说明 |
+| 2026-12-03 | Replace Section | Suno v6 UI / 2026-11 有按段重写；[Suno MCP 帮助](https://help.suno.com/en/articles/14551361)（2026-11-18）概述 MCP 可调整片段 | Suno 插件 0.1.0 的 `audio_edit` 为资料编辑，`audio_create` 有参考音频提示词编辑，未暴露按起止时间选区的字段或专用工具 | 是否复现网页语义及扣点 unknown |
 
 ## 更新记录
 
