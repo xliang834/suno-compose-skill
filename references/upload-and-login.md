@@ -72,6 +72,15 @@ for (const key of ['ArrowLeft', 'ArrowLeft', 'ArrowLeft']) press(key)
   3. `Ctrl+A` → 输入新名 → `Enter`。
 - 验证：行文本前 40 字包含新名。改名后该行可能从当前搜索结果里消失，属正常。
 
+## Library 歌单与链接分享（T6）
+
+> 版本：Suno Web / 2026-12-03 只读；Library 页面构建号 unknown。
+
+- 公开说明把创建歌单放在 Library。2026-08-19 的更新说明写明从歌单内部可添加和重排歌曲。当前登录后菜单、单曲移除入口及移除结果为 `unknown`。[歌单说明](https://suno.com/release-notes/playlists) · [歌单更新](https://suno.com/release-notes/playlist-improvements-on-web-and-ios)
+- Suno 将歌单分享描述为站内网页链接。接收者可用链接打开歌单，另有公开可搜索的歌单。当前新建歌单默认可见性、哪些歌单可匿名打开，以及撤销分享后旧链接是否失效均为 `unknown`。[链接说明](https://suno.com/release-notes/playlists) · [搜索说明](https://suno.com/release-notes/suno-playlists-are-searchable)
+- 单曲有独立的 Link Only 与 Publish。官方说明称 Link Only 单曲可凭直链访问，Publish 会让作品显示在公开资料页。撤下公开展示后原直链是否仍可用，需单独验证。[单曲分享](https://help.suno.com/en/articles/2565761) · [公开展示](https://help.suno.com/en/articles/2551361)
+- 匿名打开 `/me` 返回 HTTP 307 到 `/sign-in`，登录页显示 Welcome to Suno。全零占位歌单路径 `/playlist/00000000-0000-0000-0000-000000000000` 返回 HTTP 404。该测试只覆盖无效链接分支。
+
 ## 滑块与布局坑
 - **折叠面板裁剪**：Weirdness / Style Influence / Audio Influence / Variety 默认在「More Options」折叠面板里，折叠时高度塌陷为 0，坐标点击与拖动全部落空。先点「More Options」（`aria-expanded` false → true）再操作；左侧边栏的「More」不是这个按钮。
 - **toast 遮挡**：操作中出现的 toast（如「… moved to trash」）浮在控件上方，`elementFromPoint` 会命中 toast。等它超时消失，或点 Undo。
