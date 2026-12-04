@@ -31,8 +31,22 @@
 - Legacy 编辑器（`/edit-legacy/<id>`）的 Replace 即使歌词填 `[Instrumental]` 也**不遵守**，仍可能按上下文唱词；替代段长度可能失控（15s 选区生成成 33s）。应用前核对替代时长，必要时用 CROP 裁回。
 - 每次消耗 4–5 credits：生成前先跟用户确认选区与预期。
 
-## 付费墙清单
-- Audio Influence：免费版锁 25（Loose），点击弹「Advanced Sliders … Available with Pro and Premier」全屏 modal，Escape 关闭。
-- 下载成品、分轨、Studio 编辑、Replace Section 局部编辑、给现有歌加新人声：均需付费。
+## 套餐价格与额度（T7）
+
+> 版本：Suno 公共定价页 / 2026-12-03（网页构建号 unknown）。公开页面文本和独立 HTTP 读取一致。
+
+| 档位 | 月付参考价 | 年付总额 | 歌曲额度 | 上传上限 | 定价页列出的月下载额度 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Free | USD 0 | — | 50 credits／日 | 8 分钟 | 无 |
+| Pro | USD 10 | USD 96 | 2,500 credits／月 | 30 分钟 | 20 首 |
+| Premier | USD 30 | USD 288 | 10,000 credits／月 | 30 分钟 | 60 首 |
+| Platinum | USD 120 | USD 1,200 | 15,000 credits／月 | 30 分钟 | 120 首 |
+
+- 月付参考价是年付卡片旁划线展示的原价。当前地区、优惠、税费和账户实际报价为 `unknown`，以当时的[官方定价页](https://suno.com/pricing)为准。
+- 比较表将 Studio 列入 Premier 和 Platinum，将分轨和高级编辑列入三个付费档。Pro 卡片列 Auto 和 Split from mix，Premier 和 Platinum 另列 Advanced split。Platinum 卡片另列每月 20,000 Visuals credits。[官方套餐比较](https://suno.com/pricing)
+- 定价页列 Free 无月下载额度，官方 FAQ 另列 Free 累计最多 7 次试用额度。这里只核对公开文案。[官方额度 FAQ](https://help.suno.com/en/articles/13614785)
+
+### 2026-11 Suno v6 记录
+
+- Audio Influence：免费版锁 25（Loose），点击弹「Advanced Sliders … Available with Pro and Premier」全屏 modal，Escape 关闭。当前登录后是否仍如此为 `unknown`。
 - 免费版生成结果版权归 Suno（限个人非商用）；cover 他人歌曲的侵权责任由用户承担（教育性、非商用展示实际风险很低）；纯 AI 生成部分难以在美国版权局确权。
-- 价格与额度以官方页面为准（本文档记录于 2026-11，黑五促销价）。
