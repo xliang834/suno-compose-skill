@@ -50,7 +50,7 @@
 | Extend（分段延伸） | covered | browser | verified | `SKILL.md:44-49` | unknown | unknown | 时长 = 延续段本身 | maintainers | stable |
 | Get Full Song（整链合并） | covered | browser | verified | `references/modes.md` | unknown | unknown | 合并按钮在 hover 区 | maintainers | stable |
 | Replace Section（局部重写） | covered | browser | verified | `references/modes.md` | unknown | unknown | 只能按自动分段选，需 Pro | maintainers | stable |
-| Persona / Voice | missing | unknown | none | — | unknown | unknown | 待 T2；可能与账号绑定，注意不要记录个人 Voice | — | open |
+| Persona / Voice | partial | plugin | documented-by-plugin | `references/via-plugin.md`：T2（2026-12-03，Suno 插件 0.1.0） | API/MCP | Voice 列表、启动验证，生成字段 `voice_id` | Persona 跨歌复用有官网文档；Free 资格与 Cover／Extend 仍 `unknown` | Codex | open |
 | Stems 分轨 | missing | unknown | none | — | unknown | unknown | 待 T3；需付费 | — | open |
 | Lyrics AI / 歌词工具 | missing | browser | none | — | unknown | unknown | 待 T4 | — | open |
 | Playlist 与分享 | missing | browser | none | — | unknown | unknown | 待 T6 | — | open |
@@ -70,6 +70,8 @@
 | 2026-12-03 | Extend 时长 | Suno v6 UI / 2026-11：Duration 控制延续段长度（`references/modes.md`） | Suno 插件 0.1.0：`duration` 为 15–360 秒目标；`continue_at` 相对输入片段 | 实际生成长度 unknown |
 | 2026-12-03 | 站内源 Extend 链 | Suno 插件 0.1.0 随附 `make-a-song` 技能称站内源要回网站合并 | 同版 `audio_extensions_create` 与 `audio_full_song` schema 称 Suno 登录且有 remix 权限即可合并，站内源更早的祖先不计入 20 段 | 运行结果 unknown；保留两份说明 |
 | 2026-12-03 | Replace Section | Suno v6 UI / 2026-11 有按段重写；[Suno MCP 帮助](https://help.suno.com/en/articles/14551361)（2026-11-18）概述 MCP 可调整片段 | Suno 插件 0.1.0 的 `audio_edit` 为资料编辑，`audio_create` 有参考音频提示词编辑，未暴露按起止时间选区的字段或专用工具 | 是否复现网页语义及扣点 unknown |
+| 2026-12-03 | Voice 免费档 | [Suno Voices 产品页](https://suno.com/voices) 写 Free 有限开放 | [Suno 定价页](https://suno.com/pricing) 表格写 Free 不含 Voices | 实际资格 `unknown`，两页构建版本 `unknown` |
+| 2026-12-03 | Voice 在他人 Cover／Extend 中延续 | [Suno Voices FAQ](https://help.suno.com/en/articles/11362433) 写允许 remix 时原 Voice 可出现在衍生作品 | [Suno Voices 产品页](https://suno.com/voices) 写他人 remix 的新声段使用 Suno Voice | 实际生成 `unknown`，帮助页 2026-03-26，产品页构建版本 `unknown` |
 
 ## 更新记录
 
