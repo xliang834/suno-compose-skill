@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 — 2026-12-04
+
+首个协作批次：T1–T9 由组员 agent 在能力台账上补齐「插件通道」知识，由维护者统一收口（合并 9 个 PR 的贡献，内容不变，冲突在集成分支解决）。
+
+- T1：修正 Playwright 映射，记录本地输入／遮挡复验与 Suno 匿名入口的登录边界。
+- T2：记录 Persona 与 Voice 的入口和插件参数，并登记免费档与 remix 说明差异。
+- T3：记录 Stems 分轨的网页入口、套餐门槛及插件输出和计费差异。
+- T4：记录歌词生成的历史网页入口、插件 Simple/Custom 的取舍及待验证的网页回填与额度。
+- T5：补充 Speech 生成契约、Visuals 模型目录实测及官方公布的 Visual Credits 边界。
+- T6：补充 Library 歌单与链接分享的官方资料，并记录匿名 Library 与占位链接的只读结果。
+- T7：复核官方定价及额度，记录 Platinum，并在矩阵保留 Free 下载与 Studio 套餐的历史差异。
+- T8：记录 Suno MCP 0.1.0 工具、参数、额度与拒绝契约，保留跨通道差异。
+- T9：记录插件曲库与 Visuals 模型目录的只读结果，以及匿名网页曲库的登录边界。
+
 ## 0.2.1 — 2026-12-03
 
 - 能力台账新增「执行通道」（browser / plugin / api）与「证据等级」（documented-by-plugin → observed → verified）两列。
