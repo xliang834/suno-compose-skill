@@ -84,7 +84,20 @@ for (const rel of walk('references')) {
   }
 }
 
-// 6. privacy scan over every markdown/document file we own
+// 6. no BOM: DSH validates package.json with a strict JSON.parse, a BOM breaks bundle install
+const bomFiles = [
+  ...walk('references'), ...walk('docs'), ...walk('optional'), ...walk('.github'),
+  'package.json', 'cordis.patch.yml', 'index.js', 'SKILL.md', 'README.md', 'CHANGELOG.md',
+  'LICENSE', 'locale/zh.json', 'locale/en.json', 'icon.svg',
+]
+for (const file of bomFiles) {
+  const bytes = readFileSync(join(root, file))
+  if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+    failures.push(`${file}: starts with a UTF-8 BOM (remove it; DSH rejects package.json with a BOM)`)
+  }
+}
+
+// 7. privacy scan over every markdown/document file we own
 const blocked = [
   ['C:\\Users\\ followed by a username', /C:\\Users\\[A-Za-z0-9_]/],
   ['account email', /xliang834@/],

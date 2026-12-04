@@ -7,6 +7,7 @@
 - 矩阵新增 2 行（风格化翻唱、拼音化歌词提交），标 `observed`。
 - 新增 `optional/smoke.mjs`：零额度只读自检——静态一致性（引用/版本戳/证据等级/证据指针）、证据链接可解析性、Suno 匿名边界、可选真实浏览器（`navigator.webdriver` 与 SPA 空树）；`--offline` / `--json` / `--browser`。
 - 新增 `optional/plugin-probe.md` 与改写 `optional/README.md`：自带 Suno 插件的 agent 用只读探测把 `documented-by-plugin` 行升 `observed`，禁止任何生成/计费调用。
+- 修 `package.json` 的 UTF-8 BOM（DSH 安装校验用严格 `JSON.parse`，带 BOM 会被拒绝安装）；`check` 新增 BOM 检查。
 
 ## 0.3.0 — 2026-12-04
 
