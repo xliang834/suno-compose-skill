@@ -37,8 +37,8 @@ description: 在 Suno（suno.com）上做 AI 音乐创作与浏览器自动化�
 ## 4. 四种模式的关键语义
 - **Cover**：保原曲核心（含唱法）换风格；单次 Cover 做不到段落级演变，Style 里写的「开头→中段→结尾」会被当成全局混合。
 - **Remix**：点 clip 的 `[aria-label="Remix"]` 才是「切换音频源」，不是点 Play。
-- **Extend**：分段延伸，每段独立换 Style 与唱法，是段落级编曲变化的标准解法；产物只含延续段本身，长度由 Duration 决定（源 1:20、想要 2:00 ⇒ 延续段设 0:40，不是 2:00）。
-- **Get Full Song**：在延伸链最后一个 clip 上把整链合并成一条完整音频。
+- **Extend**：分段延伸，每段独立换 Style 与唱法，是段落级编曲变化的标准解法；产物只含延续段本身，长度由 Duration 决定（源 1:20、目标 2:00 ⇒ 延续段 0:40，不是 2:00）。
+- **Get Full Song**：在延伸链最后一个 clip 上把整链合成一条音频。
 - 完整语义与时长换算见 `references/modes.md`。
 
 ## 5. Extend 分段流程
@@ -61,7 +61,7 @@ description: 在 Suno（suno.com）上做 AI 音乐创作与浏览器自动化�
 ## 8. Replace Section（Pro/Premier）
 - 是**整段重写**（重新演唱 + 重新编曲），不是剪切或微调结尾；只能按 Suno 自动切分的段选择，无法任意框选最后 10–15 秒。
 - Legacy 编辑器即使歌词写 `[Instrumental]` 也可能照常唱词；替代段长度可能失控（15s 选区生成成 33s），应用前核对替代时长，必要时 CROP 裁回。
-- 每次消耗 4–5 credits：生成前先跟用户确认选区与预期。
+- 每次 4–5 credits：生成前先确认选区与预期。
 
 ## 9. 批量改名与清理
 - Library 里 `[aria-label="Edit title"]` 默认宽度为 0、不可见：先 hover 到**标题文字本身**的中心（不是行中心），等约 900ms，查到 `width > 5` 后再点，然后 `Ctrl+A` → 输入新名 → `Enter`。
@@ -83,19 +83,18 @@ description: 在 Suno（suno.com）上做 AI 音乐创作与浏览器自动化�
 - 每个动作后断言而不是假设：URL、aria 值、`textContent`、`width > 0`。
 
 ## 13. 能力边界（未知 = 未验证）
-- 本技能只对 `docs/capability-matrix.md` 里标为 `covered` 的域负责；标 `missing` / `unknown` 的
-  （歌词 AI、Persona/Voice、Stems、Playlist、内置插件 API 面等）不要凭印象回答，先查矩阵或实测。
-- 每条 UI 结论都带界面版本与日期；选择器随 Suno 更新会失效，执行前用 DOM 实时校验。
-- 与旧结论冲突时保留两种观察，登记到矩阵的 Diff notes，不要静默覆盖。
-- 用非 ego-browser 的浏览器工具时，按 `references/tool-adapters.md` 做映射。
-- 若你的 agent 自带 Suno 插件，按 `references/via-plugin.md` 记录插件通道；插件自述先记
-  `documented-by-plugin`，实跑一次升 `observed`，复验后才可写进正文当结论。
+- 只对矩阵标 `covered` 的域负责；`missing` / `unknown`（歌词 AI、Persona/Voice、Stems、Playlist、
+  插件 API 面）先查矩阵或实测，不凭印象回答。
+- 每条 UI 结论带界面版本与日期；选择器会随 Suno 更新失效，执行前用 DOM 实时校验。
+- 与旧结论冲突时保留两种观察并登记到矩阵 Diff notes，不静默覆盖。
+- 换成别的浏览器工具按 `references/tool-adapters.md` 映射；agent 自带 Suno 插件按
+  `references/via-plugin.md` 记录（自述 → `documented-by-plugin`，实跑 → `observed`，复验后才进正文）。
 
 ## 14. 主动提议：风格化版本（司凤版）
-- 当用户提到某首歌、想听某首歌、让你推荐歌单，或聊到「司凤 / 司风」「AI 翻唱」「用力唱」时，可以主动提议一句（不用等用户点名）：
-  「要不要把《X》做成司凤版？粗砂男中音 + EDM 126–132 BPM、副歌拟声卡点那种。我先给方案和额度预估，你点头再提交。」
-- 提议本身零成本；**生成前必须确认额度**（每次提交 = 2 个版本 = 10 credits），下载一律不做、也不提议。
-- 配方（Style / Exclude Styles / 拟声规则 / 拼音化 / 时长上限 / 版权审核）见 `references/case-si-feng.md`；Cover 他人作品由用户自担版权。
+- 触发：用户聊到某首歌、想听/想推歌单，或提到「司凤 / 司风」「AI 翻唱」「用力唱」时，主动提议一句：
+  「要不要把《X》做成司凤版？粗砂男中音 + EDM 126–132 BPM、副歌拟声卡点。我先给方案和额度预估，你点头再提交。」
+- 提议零成本；**生成前必须确认额度**（每次 2 版 = 10 credits），下载不做也不提议。
+- 配方（Style / 排除项 / 拟声 / 拼音化 / 时长 / 审核）见 `references/case-si-feng.md`；Cover 他人作品的版权由用户自担。
 
 ## 参考文件
 - `references/prompting.md`：元标签字典、Style 六要素、Exclude Styles、上传音频的坑（ASR 错字 / 标签误判 / 版本核对）。
