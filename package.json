@@ -1,6 +1,6 @@
 {
   "name": "suno-compose-skill",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "DSH bundle + skill: operating Suno (suno.com) with a browser automation agent 鈥?text-to-song, upload audio for cover/remix, Extend, Get Full Song, Replace Section, and the pitfalls that actually cost credits.",
   "type": "module",
   "license": "MIT",

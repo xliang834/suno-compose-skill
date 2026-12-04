@@ -2,16 +2,17 @@
 
 ## Unreleased
 
-- 精简 `SKILL.md` 到 10 KiB 以内（10240 B）：合并第 13 节的重复表述、压缩第 14 节话术与几处措辞，规则一条未删。
-- 新增 `references/case-si-feng.md`：司凤版（风格化「用力唱」翻唱）实战案例——风格与排除项、歌词三件套（结构标签 / 拟声 / 拼音化）、两种入口、Cover 时长与版权审核边界。
-- `SKILL.md` 新增第 14 节「主动提议」：识别用户听歌/改风格的意图时，用一句话提议司凤版；提议零成本，生成前确认额度。
-- 矩阵新增 2 行（风格化翻唱、拼音化歌词提交），标 `observed`。
-- 新增 `optional/smoke.mjs`：零额度只读自检——静态一致性（引用/版本戳/证据等级/证据指针）、证据链接可解析性、Suno 匿名边界、可选真实浏览器（`navigator.webdriver` 与 SPA 空树）；`--offline` / `--json` / `--browser`。
-- 新增 `optional/plugin-probe.md` 与改写 `optional/README.md`：自带 Suno 插件的 agent 用只读探测把 `documented-by-plugin` 行升 `observed`，禁止任何生成/计费调用。
+## 0.3.1 — 2026-12-04
+
+安装验证与小体积整理：把「插件能不能装、装上后哪份正文生效」实测清楚，并压回 10 KiB 预算。
+
+- 真实安装验证：`plugin_manager install_bundle` 在 Windows + DSH 上成功（依赖 `link:`、技能以 runtime 注册），README 记录安装、来源校验与卸载步骤。
 - 修 `package.json` 的 UTF-8 BOM（DSH 安装校验用严格 `JSON.parse`，带 BOM 会被拒绝安装）；`check` 新增 BOM 检查。
-- 2026-12-04 完成一次真实安装验证：`plugin_manager install_bundle` 在 Windows + DSH 上成功（依赖 `link:`、技能 runtime 注册），README 记录步骤与卸载方式。
-- 安装后已知遮蔽（2026-12-04 实测）：已存在的 `~/.agents/skills/suno-compose` 会压过插件注册的同名 runtime 条目，旧正文胜出；**改名无效**（provider 按 frontmatter `name` 收录），须移出 `skills` 根目录。移出后复验通过：`base directory` 指向仓库，正文含第 14 节与 `references/case-si-feng.md`。
-- `docs/capability-matrix.md` 补两行证据指针（批量与队列、拼音化歌词提交）；`optional/smoke.mjs` 的 `matrix.evidence` 规则改为「有日期或有来源指针」。
+- 记录同名遮蔽边界：已存在的 `~/.agents/skills/suno-compose` 会压过插件注册的同名 runtime 条目；**改名无效**（provider 按 frontmatter `name` 收录），须移出 `skills` 根目录，移出后复验通过。
+- 精简 `SKILL.md` 到 10 KiB 以内（10240 B），规则一条未删。
+- 新增 `references/case-si-feng.md` 与 `SKILL.md` 第 14 节「主动提议」：识别听歌/改风格意图时一句话提议司凤版，提议零成本、生成前确认额度。
+- 新增 `optional/smoke.mjs`（零额度只读自检，含网络预检与证据分级校验）与 `optional/plugin-probe.md`（插件通道只读探测，禁止生成类调用）。
+- 矩阵新增 2 行、补 2 处证据指针，司凤案例相关行标 `observed`。
 
 ## 0.3.0 — 2026-12-04
 
