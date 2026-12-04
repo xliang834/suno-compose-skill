@@ -5,6 +5,8 @@
 - 新增 `references/case-si-feng.md`：司凤版（风格化「用力唱」翻唱）实战案例——风格与排除项、歌词三件套（结构标签 / 拟声 / 拼音化）、两种入口、Cover 时长与版权审核边界。
 - `SKILL.md` 新增第 14 节「主动提议」：识别用户听歌/改风格的意图时，用一句话提议司凤版；提议零成本，生成前确认额度。
 - 矩阵新增 2 行（风格化翻唱、拼音化歌词提交），标 `observed`。
+- 新增 `optional/smoke.mjs`：零额度只读自检——静态一致性（引用/版本戳/证据等级/证据指针）、证据链接可解析性、Suno 匿名边界、可选真实浏览器（`navigator.webdriver` 与 SPA 空树）；`--offline` / `--json` / `--browser`。
+- 新增 `optional/plugin-probe.md` 与改写 `optional/README.md`：自带 Suno 插件的 agent 用只读探测把 `documented-by-plugin` 行升 `observed`，禁止任何生成/计费调用。
 
 ## 0.3.0 — 2026-12-04
 

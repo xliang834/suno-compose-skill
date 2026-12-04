@@ -55,7 +55,7 @@
 | Lyrics AI / 歌词工具 | partial | plugin | documented-by-plugin | 2026-12-03 / Suno 插件 0.1.0，`audio_create` 文档声明 Simple 写词并生成歌曲，`audio_lyrics_alignment` 返回已有歌词的逐词时序；见 `references/via-plugin.md` T4 | API/MCP | 随歌曲生成 | 独立起草、改写或回填工具未见于当前 schema；独立试用 `unknown` | maintainers | open |
 | Playlist 与分享 | partial | browser | observed | 2026-12-03 / Suno Web 构建号 unknown：匿名 Library 跳转登录，占位歌单链接返回 404；`references/upload-and-login.md`「Library 歌单与链接分享」附官方文档 | API/MCP | 歌单列表、创建、添加和移除有 schema（Suno 0.1.0，2026-12-03，运行未测） | 登录后菜单、匿名访问权限和旧链接撤销待复验 | Codex | open |
 | Speech / Visuals 模式 | partial | browser | observed | `SKILL.md:13-14`（2026-11 / Suno v6 UI）；2026-12-03 匿名访问 [Create](https://suno.com/create) 跳到登录页；[Speech 帮助](https://help.suno.com/en/articles/14617089)（2026-11-07）、[Visual Credits 帮助](https://help.suno.com/en/articles/14661185)（2026-11-17） | API/MCP | 见下列插件能力 | 官方帮助注明 Visuals 与 Songs 分开；Speech 是否与 Songs 共享、当前页面控件及生成行为 `unknown` | maintainers | open |
-| 批量与队列（批量生成/排程） | missing | unknown | none | — | unknown | unknown | 改名已覆盖，批量生成未验证 | — | open |
+| 批量与队列（批量生成/排程） | missing | unknown | none | 2026-12-04 复核：`references/via-plugin.md` T8 工具面未见批量/排程工具；网页端未验证 | unknown | unknown | 改名已覆盖，批量生成未验证 | — | open |
 | 额度与定价 | partial | browser | observed | 2026-12-03 / Suno 公共定价页（构建号 unknown）：网页文本与独立 HTTP 读取一致，仅单日复核；`references/modes.md`「套餐价格与额度」 | unknown | unknown | 未做跨会话复验；账户实价、地区优惠及实际用量为 unknown | Codex | open |
 | 账号与登录（Google OAuth） | covered | browser | verified | `SKILL.md:24-29` | unknown | unknown | webdriver 缓解是经验值 | maintainers | stable |
 | API / 插件面（端点、参数、限额） | partial | plugin | documented-by-plugin | 2026-12-03 / Suno 插件 0.1.0；可见 59 项工具 schema，输入、扣点和拒绝见 `references/via-plugin.md` T8 | API/MCP | 有工具契约 | 直接 HTTP 访问条件、未披露费率与运行级差异 unknown | Codex | open |
@@ -64,7 +64,7 @@
 | Speech 生成（插件） | partial | plugin | documented-by-plugin | 2026-12-03 / Suno 插件 0.1.0，`speech_create` schema 列出 `script` 或 `prompt`、配乐和时长；见 `references/via-plugin.md` T5 | API/MCP | 文档支持 | 只读 `account_usage()` 未标明 Speech 计费归属，实际扣点和额度池 `unknown` | maintainers | open |
 | Visuals 模型与额度目录（插件） | partial | plugin | observed | 2026-12-03 / Suno 插件 0.1.0，单次 `visuals_models()` 返回 3 个按次计价的图片模型、2 个按分辨率计秒的视频模型；见 `references/via-plugin.md` T5 | API/MCP | 目录读取已观察 | 生成、询价及实际扣款仅有 schema 或 `unknown` | maintainers | open |
 | 风格化翻唱（司凤版案例） | partial | browser | observed | 2026-12-02/03 单会话 3 首 Cover、每首 2 版；EDM 126–132 BPM + 拟声卡点；见 `references/case-si-feng.md` | browser | 见案例 | Cover 约 3:00 上限；中文原文易触发版权审核，拼音版通过；ASR 错字需人工纠正 | maintainers | open |
-| 拼音化歌词提交（过审策略） | partial | browser | observed | 同上；去声调、连字符切音节、数字按中文读法（`105 → yi-bai-ling-wu`），拟声段不转换 | browser | 见案例 | 依赖用户提供正确歌词；审核行为可能随版本变化 | maintainers | open |
+| 拼音化歌词提交（过审策略） | partial | browser | observed | 2026-12-02/03（同「风格化翻唱」行，`references/case-si-feng.md`）；去声调、连字符切音节、数字按中文读法（`105 → yi-bai-ling-wu`），拟声段不转换 | browser | 见案例 | 依赖用户提供正确歌词；审核行为可能随版本变化 | maintainers | open |
 
 ## Diff notes（冲突与待裁决）
 
@@ -85,4 +85,5 @@
 - 2026-12-03：首版台账，18 个能力域；新增 `references/tool-adapters.md`。
 - 2026-12-03：第二版，增加「执行通道」与「证据等级」两列、证据分级规则、插件通道行；新增 `references/via-plugin.md` 与 T9。
 - 2026-12-04：v0.3.0 收口 T1–T9（9 个 PR），新增 2 个 Speech/Visuals 插件行、9 条 Diff notes；T7 的定价证据由 `verified` 下调为 `observed`（单日复核，未跨会话），T4 歌词行改为双通道。
+- 2026-12-04：新增司凤版案例（`references/case-si-feng.md`）与 2 行 observed；新增 `optional/smoke.mjs` 只读自检与 `optional/plugin-probe.md` 探测清单。
 - 2026-12-04：新增司凤版案例（`references/case-si-feng.md`）与 2 行台账（风格化翻唱、拼音化歌词提交），均 `observed`。
