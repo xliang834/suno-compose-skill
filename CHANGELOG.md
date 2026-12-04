@@ -9,7 +9,8 @@
 - 新增 `optional/plugin-probe.md` 与改写 `optional/README.md`：自带 Suno 插件的 agent 用只读探测把 `documented-by-plugin` 行升 `observed`，禁止任何生成/计费调用。
 - 修 `package.json` 的 UTF-8 BOM（DSH 安装校验用严格 `JSON.parse`，带 BOM 会被拒绝安装）；`check` 新增 BOM 检查。
 - 2026-12-04 完成一次真实安装验证：`plugin_manager install_bundle` 在 Windows + DSH 上成功（依赖 `link:`、技能 runtime 注册），README 记录步骤与卸载方式。
-- 安装后已知遮蔽（2026-12-04 实测）：已存在的 `~/.agents/skills/suno-compose` 会压过插件注册的同名 runtime 条目，旧正文胜出；README 增加「看 base directory 确认来源」的校验步骤，并建议装插件前移走旧副本。
+- 安装后已知遮蔽（2026-12-04 实测）：已存在的 `~/.agents/skills/suno-compose` 会压过插件注册的同名 runtime 条目，旧正文胜出；**改名无效**（provider 按 frontmatter `name` 收录），须移出 `skills` 根目录。移出后复验通过：`base directory` 指向仓库，正文含第 14 节与 `references/case-si-feng.md`。
+- `docs/capability-matrix.md` 补两行证据指针（批量与队列、拼音化歌词提交）；`optional/smoke.mjs` 的 `matrix.evidence` 规则改为「有日期或有来源指针」。
 
 ## 0.3.0 — 2026-12-04
 

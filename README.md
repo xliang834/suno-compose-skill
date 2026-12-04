@@ -38,8 +38,10 @@ git clone https://github.com/xliang834/suno-compose-skill "$env:USERPROFILE\.dsh
 ```
 
 若同一台机器上已存在同名技能副本（`~/.agents/skills/suno-compose` 或 `~/.dsh/skills/...`），
-2026-12-04 实测：旧副本会压过插件注册的同名 runtime 条目，目录里只剩旧正文。装插件前先把它移走或改名，
-装完后用下面的办法确认来源：
+2026-12-04 实测：旧副本会压过插件注册的同名 runtime 条目，目录里只剩旧正文。
+**改名不够**——provider 按 `SKILL.md` frontmatter 的 `name` 收录，把目录改成 `suno-compose.bak` 仍在扫描根下，
+照样胜出；必须把它**移出 `skills` 根目录**（例如 `~/.agents/suno-compose.bak`）。移出后目录立即切到插件版，
+装完用下面的办法确认来源：
 
 ```text
 让 agent 调 skill 工具，看返回的 <skill_resources>
@@ -49,6 +51,8 @@ Base directory for this skill: C:/Users/<name>/.agents/skills/suno-compose  ← 
 
 > 验证方法：安装一个只注册**全新技能名**的临时 bundle，目录立刻出现该技能（说明 runtime 注册链路正常）；
 > 用它注册 `suno-compose` 则不会取代旧副本——这条边界已写入 README，不再重复踩。
+> 2026-12-04 复验：旧副本移出 `~/.agents/skills` 后，`base directory` 变为仓库路径，正文含第 14 节与
+> `references/case-si-feng.md`。
 
 ## 覆盖内容
 
