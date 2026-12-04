@@ -44,6 +44,7 @@ git clone https://github.com/xliang834/suno-compose-skill "$env:USERPROFILE\.dsh
 - Lexical 富文本歌词的 JSON 注入、Duration 的键盘事件派发、Exclude Styles 的 chips 原生 setter
 - 折叠面板裁剪滑块、toast 遮挡、视口变化、one-shot 模式掉状态等交互坑
 - 级联删除风险与 `_废稿_` 前缀隔离法
+- 风格化翻唱（司凤版）：配方、拟声规则、拼音化过审、Cover 时长上限，以及「主动提议」话术
 
 ## 目录
 
@@ -53,8 +54,9 @@ references/prompting.md         元标签、Style 公式、Exclude Styles、上�
 references/modes.md             五种模式语义、时长换算、付费墙
 references/upload-and-login.md  登录、Lexical 注入、Duration、布局与稳定性
 references/tool-adapters.md     ego-browser ↔ Playwright / CDP 映射
+references/case-si-feng.md      司凤版案例：风格、拟声、拼音化、审核与时长边界
 docs/capability-matrix.md       能力台账（唯一「覆盖了什么」的出处）
-docs/tasks.{zh,en}.md           任务单 T1–T8
+docs/tasks.{zh,en}.md           任务单 T1–T9
 docs/onboarding.{zh,en}.md      新人五步上手 + 可复制 prompt
 docs/execution-layer.{zh,en}.md optional/ 执行层规范
 AGENTS.md / AGENTS.zh.md        协作者 agent 契约

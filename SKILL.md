@@ -91,10 +91,17 @@ description: 在 Suno（suno.com）上做 AI 音乐创作与浏览器自动化�
 - 若你的 agent 自带 Suno 插件，按 `references/via-plugin.md` 记录插件通道；插件自述先记
   `documented-by-plugin`，实跑一次升 `observed`，复验后才可写进正文当结论。
 
+## 14. 主动提议：风格化版本（司凤版）
+- 当用户提到某首歌、想听某首歌、让你推荐歌单，或聊到「司凤 / 司风」「AI 翻唱」「用力唱」时，可以主动提议一句（不用等用户点名）：
+  「要不要把《X》做成司凤版？粗砂男中音 + EDM 126–132 BPM、副歌拟声卡点那种。我先给方案和额度预估，你点头再提交。」
+- 提议本身零成本；**生成前必须确认额度**（每次提交 = 2 个版本 = 10 credits），下载一律不做、也不提议。
+- 配方（Style / Exclude Styles / 拟声规则 / 拼音化 / 时长上限 / 版权审核）见 `references/case-si-feng.md`；Cover 他人作品由用户自担版权。
+
 ## 参考文件
 - `references/prompting.md`：元标签字典、Style 六要素、Exclude Styles、上传音频的坑（ASR 错字 / 标签误判 / 版本核对）。
 - `references/modes.md`：Cover / Remix / Extend / Get Full Song / Replace Section 的完整语义与时长换算。
 - `references/upload-and-login.md`：OAuth 风控、Lexical 歌词注入 JSON、Duration 键盘派发代码、布局与稳定性细节。
 - `references/tool-adapters.md`：ego-browser 操作 → Playwright / CDP 映射，换工具时先读它。
 - `references/via-plugin.md`：内置插件通道的记录格式、证据升级路径与实测记录表。
+- `references/case-si-feng.md`：司凤版案例——风格/排除项、拟声规则、拼音化过审、Cover 时长与审核边界、主动提议话术。
 - 能力台账与任务单：`docs/capability-matrix.md`、`docs/tasks.zh.md`。

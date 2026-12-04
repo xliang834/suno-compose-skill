@@ -63,6 +63,9 @@
 | 插件通道（via-plugin 记录机制） | partial | plugin | observed | 2026-12-03 / Suno 插件 0.1.0；`library_list(limit=3)` 返回 3 条，`visuals_models()` 两次返回 5 个模型；匿名浏览器曲库跳登录，见 `references/via-plugin.md` T9 | API/MCP | 曲库及模型目录读取已观察 | 已登录 UI 对照、额度前后值和插件文生歌 unknown | Codex | open |
 | Speech 生成（插件） | partial | plugin | documented-by-plugin | 2026-12-03 / Suno 插件 0.1.0，`speech_create` schema 列出 `script` 或 `prompt`、配乐和时长；见 `references/via-plugin.md` T5 | API/MCP | 文档支持 | 只读 `account_usage()` 未标明 Speech 计费归属，实际扣点和额度池 `unknown` | maintainers | open |
 | Visuals 模型与额度目录（插件） | partial | plugin | observed | 2026-12-03 / Suno 插件 0.1.0，单次 `visuals_models()` 返回 3 个按次计价的图片模型、2 个按分辨率计秒的视频模型；见 `references/via-plugin.md` T5 | API/MCP | 目录读取已观察 | 生成、询价及实际扣款仅有 schema 或 `unknown` | maintainers | open |
+| 风格化翻唱（司凤版案例） | partial | browser | observed | 2026-12-02/03 单会话 3 首 Cover、每首 2 版；EDM 126–132 BPM + 拟声卡点；见 `references/case-si-feng.md` | browser | 见案例 | Cover 约 3:00 上限；中文原文易触发版权审核，拼音版通过；ASR 错字需人工纠正 | maintainers | open |
+| 拼音化歌词提交（过审策略） | partial | browser | observed | 同上；去声调、连字符切音节、数字按中文读法（`105 → yi-bai-ling-wu`），拟声段不转换 | browser | 见案例 | 依赖用户提供正确歌词；审核行为可能随版本变化 | maintainers | open |
+
 ## Diff notes（冲突与待裁决）
 
 | 日期 | 能力域 | 观察 A | 观察 B | 裁决 |
@@ -82,3 +85,4 @@
 - 2026-12-03：首版台账，18 个能力域；新增 `references/tool-adapters.md`。
 - 2026-12-03：第二版，增加「执行通道」与「证据等级」两列、证据分级规则、插件通道行；新增 `references/via-plugin.md` 与 T9。
 - 2026-12-04：v0.3.0 收口 T1–T9（9 个 PR），新增 2 个 Speech/Visuals 插件行、9 条 Diff notes；T7 的定价证据由 `verified` 下调为 `observed`（单日复核，未跨会话），T4 歌词行改为双通道。
+- 2026-12-04：新增司凤版案例（`references/case-si-feng.md`）与 2 行台账（风格化翻唱、拼音化歌词提交），均 `observed`。
