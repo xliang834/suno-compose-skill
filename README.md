@@ -26,13 +26,29 @@ plugin_manager install_bundle /path/to/suno-compose-skill
 
 安装后可在插件管理里看到「Suno 作曲技能」，禁用它即回滚，不改动其它配置。
 
+> 2026-12-04 在 Windows + DSH 上实测：依赖以 `link:D:/.../suno-compose-skill` 写入 profile，
+> 技能通过 `ctx.skills.register()` 注册为 runtime 层条目；`plugin_manager remove_bundle` 可完整卸载。
+> 注意 `package.json` 不能带 UTF-8 BOM——DSH 安装校验用严格 `JSON.parse`，带 BOM 会报
+> `Unexpected token '﻿'` 并回滚；`npm run check` 已包含 BOM 检查。
+
 **作为普通技能**：
 
 ```powershell
 git clone https://github.com/xliang834/suno-compose-skill "$env:USERPROFILE\.dsh\skills\suno-compose-skill"
 ```
 
-若同一台机器上插件和技能目录同时存在，同层内 runtime（插件）版本优先，不会冲突报错。
+若同一台机器上已存在同名技能副本（`~/.agents/skills/suno-compose` 或 `~/.dsh/skills/...`），
+2026-12-04 实测：旧副本会压过插件注册的同名 runtime 条目，目录里只剩旧正文。装插件前先把它移走或改名，
+装完后用下面的办法确认来源：
+
+```text
+让 agent 调 skill 工具，看返回的 <skill_resources>
+Base directory for this skill: D:/DSH/UCUG2603/suno-compose-skill   ← 插件版本，正确
+Base directory for this skill: C:/Users/<name>/.agents/skills/suno-compose  ← 被旧副本遮蔽
+```
+
+> 验证方法：安装一个只注册**全新技能名**的临时 bundle，目录立刻出现该技能（说明 runtime 注册链路正常）；
+> 用它注册 `suno-compose` 则不会取代旧副本——这条边界已写入 README，不再重复踩。
 
 ## 覆盖内容
 
